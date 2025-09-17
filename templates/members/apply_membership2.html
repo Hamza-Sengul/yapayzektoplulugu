@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Üyelik Başvurusu - Yapay Zeka Topluluğu{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section bg-gradient-primary text-white py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h1 class="display-5 fw-bold mb-3">
+                    Topluluğumuza Katıl
+                </h1>
+                <p class="lead mb-4">
+                    Yapay zeka ve dijital dönüşüm dünyasında kendini geliştirmek için 
+                    topluluğumuza katıl ve harika projeler üret!
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Membership Form Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-plus fa-3x text-primary mb-3"></i>
+                            <h2 class="fw-bold">Topluluğa Katılma Başvuru Formu</h2>
+                            <p class="text-muted">Lütfen aşağıdaki bilgileri eksiksiz doldurun</p>
+                        </div>
+
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="first_name" class="form-label fw-semibold">
+                                        <i class="fas fa-user me-1"></i>Ad *
+                                    </label>
+                                    <input type="text" class="form-control" id="first_name" name="first_name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="last_name" class="form-label fw-semibold">
+                                        <i class="fas fa-user me-1"></i>Soyad *
+                                    </label>
+                                    <input type="text" class="form-control" id="last_name" name="last_name" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label fw-semibold">
+                                        <i class="fas fa-envelope me-1"></i>E-posta *
+                                    </label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label fw-semibold">
+                                        <i class="fas fa-phone me-1"></i>Telefon
+                                    </label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="0555 123 45 67">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="student_number" class="form-label fw-semibold">
+                                        <i class="fas fa-id-card me-1"></i>Öğrenci Numarası *
+                                    </label>
+                                    <input type="text" class="form-control" id="student_number" name="student_number" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="department" class="form-label fw-semibold">
+                                        <i class="fas fa-graduation-cap me-1"></i>Bölüm *
+                                    </label>
+                                    <select class="form-select" id="department" name="department" required>
+                                        <option value="">Bölüm Seçin</option>
+                                        <option value="bilgisayar-muhendisligi">Bilgisayar Mühendisliği</option>
+                                        <option value="yazilim-muhendisligi">Yazılım Mühendisliği</option>
+                                        <option value="elektrik-elektronik">Elektrik-Elektronik Mühendisliği</option>
+                                        <option value="endustri-muhendisligi">Endüstri Mühendisliği</option>
+                                        <option value="makine-muhendisligi">Makine Mühendisliği</option>
+                                        <option value="isletme">İşletme</option>
+                                        <option value="iktisat">İktisat</option>
+                                        <option value="Yönetim Bilişim Sistemleri">Yönetim Bilişim Sistemleri</option>
+                                        <option value="diger">Diğer</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="grade" class="form-label fw-semibold">
+                                        <i class="fas fa-star me-1"></i>Sınıf *
+                                    </label>
+                                    <select class="form-select" id="grade" name="grade" required>
+                                        <option value="">Sınıf Seçin</option>
+                                        <option value="1">1. Sınıf</option>
+                                        <option value="2">2. Sınıf</option>
+                                        <option value="3">3. Sınıf</option>
+                                        <option value="4">4. Sınıf</option>
+                                        <option value="5">5. Sınıf</option>
+                                        <option value="mezun">Mezun</option>
+                                    </select>
+                                </div>
+                               
+                            </div>
+
+
+
+
+                            <div class="mb-3">
+                                <label for="interests" class="form-label fw-semibold">
+                                    <i class="fas fa-lightbulb me-1"></i>İlgi Alanları *
+                                </label>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="machine-learning" id="ml" name="interests">
+                                            <label class="form-check-label" for="ml">Makine Öğrenmesi</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="deep-learning" id="dl" name="interests">
+                                            <label class="form-check-label" for="dl">Derin Öğrenme</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="nlp" id="nlp" name="interests">
+                                            <label class="form-check-label" for="nlp">Doğal Dil İşleme</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="computer-vision" id="cv" name="interests">
+                                            <label class="form-check-label" for="cv">Bilgisayarlı Görü</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="robotics" id="robotics" name="interests">
+                                            <label class="form-check-label" for="robotics">Robotik</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="data-science" id="ds" name="interests">
+                                            <label class="form-check-label" for="ds">Veri Bilimi</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="web-development" id="web" name="interests">
+                                            <label class="form-check-label" for="web">Web Geliştirme</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="mobile-development" id="mobile" name="interests">
+                                            <label class="form-check-label" for="mobile">Mobil Geliştirme</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="motivation" class="form-label fw-semibold">
+                                    <i class="fas fa-heart me-1"></i>Neden Katılmak İstiyorsunuz? *
+                                </label>
+                                <textarea class="form-control" id="motivation" name="motivation" rows="4" required
+                                    placeholder="Topluluğumuza katılma motivasyonunuzu ve beklentilerinizi paylaşın..."></textarea>
+                            </div>
+
+                         
+                            <div class="mb-3">
+                                <label for="profile_photo" class="form-label fw-semibold">
+                                    <i class="fas fa-camera me-1"></i>Profil Fotoğrafı
+                                </label>
+                                <input type="file" class="form-control" id="profile_photo" name="profile_photo" accept="image/*">
+                                <small class="form-text text-muted">Opsiyonel: JPG, PNG formatında maksimum 5MB</small>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="true" id="terms" name="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        <a href="#" class="text-primary">Üyelik şartlarını</a> ve 
+                                        <a href="#" class="text-primary">gizlilik politikasını</a> kabul ediyorum *
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>Başvuru Gönder
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col text-center">
+                <h2 class="fw-bold mb-3">Topluluğa katılmanın Avantajları</h2>
+                <p class="text-muted">Topluluğumuza katıldığınızda elde edeceğiniz faydalar</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card border-0 h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                        <h5 class="fw-bold">Eğitim Fırsatları</h5>
+                        <p class="text-muted">Workshop, seminer ve eğitim programlarına katılım</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card border-0 h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                        <h5 class="fw-bold">Networking</h5>
+                        <p class="text-muted">Sektör profesyonelleri ve öğrencilerle tanışma</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card border-0 h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-project-diagram fa-3x text-primary mb-3"></i>
+                        <h5 class="fw-bold">Proje Deneyimi</h5>
+                        <p class="text-muted">Gerçek dünya projelerinde yer alma şansı</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card border-0 h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-certificate fa-3x text-primary mb-3"></i>
+                        <h5 class="fw-bold">Sertifikalar</h5>
+                        <p class="text-muted">Katılım ve başarı sertifikaları</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h3 class="fw-bold mb-3">Sorularınız mı var?</h3>
+                <p class="text-muted mb-4">
+                    Topluluğa katılma süreci hakkında herhangi bir sorunuz varsa bizimle iletişime geçebilirsiniz.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a href="https://mail.google.com/mail/?view=cm&to=232302039@tarsus.edu.tr&su=Üyelik%20Başvurusu%20Hakkında" target="_blank" class="btn btn-outline-primary">
+                         <i class="fas fa-envelope me-2"></i>Gmail ile E-posta Gönder
+                    </a>
+                    
+                    <a href="https://wa.me/905511362175?text=Merhaba,%20AI%20Topluluğu%20üyelik%20başvurusu%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="btn btn-outline-primary">
+                         <i class="fab fa-whatsapp me-2"></i>WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

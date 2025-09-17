@@ -1,0 +1,380 @@
+{% extends 'base.html' %}
+
+{% block title %}Ekip Üyeleri - Tau{% endblock %}
+
+{% block extra_css %}
+<style>
+    .team-page {
+        background: linear-gradient(135deg, #2d3748 0%, #4a5568 30%, #2b6cb0 70%, #3182ce 100%) !important;
+        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        padding: 4rem 0;
+    }
+
+    .team-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 4rem;
+        color: white;
+    }
+
+    .page-header h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        background: linear-gradient(135deg, #ffffff, #e2e8f0);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .page-header p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+        color: #e2e8f0;
+    }
+
+    .team-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin: 4rem 0;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        padding: 2rem;
+        border-radius: 15px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #60a5fa;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-label {
+        color: #e2e8f0;
+        font-weight: 500;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .team-member {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .team-member::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    }
+
+    .team-member:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .member-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        margin: 0 auto 1.5rem;
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        font-weight: 700;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+    }
+
+    .member-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .member-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .member-title {
+        color: #60a5fa;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+    }
+
+    .member-bio {
+        color: #e2e8f0;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        opacity: 0.9;
+    }
+
+    .member-skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .skill-tag {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .skill-tag:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    }
+
+    .member-contact {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .contact-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #e2e8f0;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    .contact-btn:hover {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        transform: scale(1.1);
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        border-color: transparent;
+    }
+
+    /* Floating elements for visual enhancement */
+    .team-page::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(96, 165, 250, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 40% 80%, rgba(29, 78, 216, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+    @media (max-width: 768px) {            
+        .page-header h1 {
+            font-size: 2rem;
+        }
+        
+        .team-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .team-stats {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .stat-card {
+            padding: 1.5rem;
+        }
+        
+        .team-member {
+            padding: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="team-page">
+    <div class="team-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Ekibimiz</h1>
+            <p>Yapay zeka ve dijital dönüşüm alanında uzman, deneyimli ve tutkulu ekibimizle tanışın. Birlikte geleceği şekillendiriyoruz.</p>
+        </div>
+
+        <!-- Team Statistics -->
+        <div class="team-stats">
+            <div class="stat-card">
+                <div class="stat-number">12+</div>
+                <div class="stat-label">Yönetim Kadrosu</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Tamamlanan Proje</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Yıllık Topluluk</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">250+</div>
+                <div class="stat-label">Topluluk Üyesi</div>
+            </div>
+        </div>
+
+        <!-- Team Members -->
+        <div class="team-grid">
+            <!-- Team Member 1 -->
+            <div class="team-member">
+                <div class="member-photo">
+                    EA
+                </div>
+                <h3 class="member-name">Emre Asrak</h3>
+                <div class="member-title">Başkan</div>
+               
+                
+                <div class="member-contact">
+                    <a href="https://mail.google.com/mail/?view=cm&to=232302039@tarsus.edu.tr&su=Üyelik%20Başvurusu%20Hakkında" class="contact-btn">📧</a>
+                    <a href="https://www.linkedin.com/in/emre-asrak-425aa4333/" class="contact-btn">💼</a>
+                    <a href="https://github.com/Emreasrak01" class="contact-btn">🐙</a>
+                </div>
+            </div>
+
+            <!-- Team Member 2 -->
+            <div class="team-member">
+                <div class="member-photo">
+                    HŞ
+                </div>
+                <h3 class="member-name">Hamza Şengül</h3>
+                <div class="member-title">Başkan Yardımcısı</div>
+              
+                
+                <div class="member-contact">
+                    <a href="mailto:hamza@example.com" class="contact-btn">📧</a>
+                    <a href="https://linkedin.com/in/hamza-sengul" class="contact-btn">💼</a>
+                    <a href="https://github.com/hamzasengul" class="contact-btn">🐙</a>
+                </div>
+            </div>
+          
+           
+                 <div class="team-member">
+                <div class="member-photo">
+                    AV
+                </div>
+                <h3 class="member-name">Arda Varan</h3>
+                <div class="member-title">Yazılım Komitesi</div>
+               
+                
+                <div class="member-contact">
+                    <a href="https://mail.google.com/mail/?view=cm&to=232302031@tarsus.edu.tr&su=Üyelik%20Başvurusu%20Hakkında" class="contact-btn">📧</a>
+                    <a href="https://www.linkedin.com/in/arda-varan-0a1a42335/" class="contact-btn">💼</a>
+                    <a href="https://github.com/ardaavarann" class="contact-btn">🐙</a>
+                </div>
+            </div>
+               <div class="team-member">
+                <div class="member-photo">
+                    YH
+                </div>
+                <h3 class="member-name">Yunus Emre Hösük</h3>
+                <div class="member-title">Yazılım Komitesi</div>
+               
+                
+                <div class="member-contact">
+                    <a href="https://mail.google.com/mail/?view=cm&to=232503071@tarsus.edu.tr&su=Üyelik%20Başvurusu%20Hakkında" class="contact-btn">📧</a>
+                    <a href="https://www.linkedin.com/in/yunusemrehösük" class="contact-btn">💼</a>
+                    <a href="https://github.com/EmreHosuk" class="contact-btn">🐙</a>
+                </div>
+            </div>
+                <div class="team-member">
+                <div class="member-photo">
+                    ZÖ
+                </div>
+                <h3 class="member-name">Zehra Nur Özdemir</h3>
+                <div class="member-title">Tanıtım & Medya Ekibi</div>
+               
+                
+                <div class="member-contact">
+                    <a href="mailto:hamza@example.com" class="contact-btn">📧</a>
+                    
+                </div>
+            </div>
+               <div class="team-member">
+                <div class="member-photo">
+                    HA
+                </div>
+                <h3 class="member-name">Hüseyin Ağır</h3>
+                <div class="member-title">Denetleme Kurulu</div>
+                
+               
+                <div class="member-contact">
+                    <a href="mailto:hamza@example.com" class="contact-btn">📧</a>
+                    <a href="https://linkedin.com/in/hamza-sengul" class="contact-btn">💼</a>
+                    <a href="https://github.com/hamzasengul" class="contact-btn">🐙</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

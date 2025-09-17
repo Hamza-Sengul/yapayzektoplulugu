@@ -1,0 +1,443 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Hakkımızda - Yapay Zeka ve Dijital Dönüşüm Topluluğu{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        text-align: center;
+        padding: 4rem 0;
+        background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        color: white;
+        margin-bottom: 3rem;
+    }
+
+    .hero-section h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(45deg, #ffffff, #e0e7ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1.2;
+    }
+
+    .hero-section .subtitle {
+        font-size: clamp(1rem, 2.5vw, 1.2rem);
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+        padding: 0 1rem;
+    }
+
+    .content-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+        gap: 2rem;
+        margin: 4rem 0;
+        align-items: start;
+        padding: 0 1rem;
+    }
+
+    .content-card {
+        background: rgba(37, 99, 235, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: clamp(1.5rem, 4vw, 2rem);
+        border: 1px solid rgba(37, 99, 235, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        color: #1e40af;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .content-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .content-card h2 {
+        font-size: clamp(1.4rem, 3vw, 1.8rem);
+        margin-bottom: 1rem;
+        color: #1e40af;
+        line-height: 1.3;
+    }
+
+    .content-card h3 {
+        font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+        margin: 1.5rem 0 0.8rem;
+        color: #2563eb;
+        line-height: 1.3;
+    }
+
+    .content-card p,
+    .content-card ul {
+        line-height: 1.7;
+        margin-bottom: 1rem;
+        color: #374151;
+        font-size: clamp(0.9rem, 2vw, 1rem);
+    }
+
+    .content-card ul {
+        padding-left: 1.5rem;
+    }
+
+    .content-card li {
+        margin-bottom: 0.5rem;
+        font-size: clamp(0.9rem, 2vw, 1rem);
+    }
+
+    .highlight-box {
+        background: rgba(37, 99, 235, 0.1);
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin: 2rem 0;
+        border-left: 4px solid #2563eb;
+        font-size: clamp(0.9rem, 2vw, 1rem);
+    }
+
+    .stats-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin: 3rem 0;
+    }
+
+    .stat-card {
+        text-align: center;
+        background: rgba(37, 99, 235, 0.1);
+        backdrop-filter: blur(10px);
+        padding: clamp(1rem, 3vw, 2rem) 1rem;
+        border-radius: 15px;
+        border: 1px solid rgba(37, 99, 235, 0.2);
+    }
+
+    .stat-number {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 700;
+        color: #2563eb;
+        display: block;
+        line-height: 1.2;
+    }
+
+    .stat-label {
+        font-size: clamp(0.8rem, 2vw, 1rem);
+        opacity: 0.8;
+        margin-top: 0.5rem;
+        color: #374151;
+    }
+
+    .logo-section {
+        text-align: center;
+        margin: 3rem 0;
+        padding: 0 1rem;
+    }
+
+    .logo-placeholder {
+        width: clamp(150px, 30vw, 200px);
+        height: clamp(150px, 30vw, 200px);
+        background: rgba(37, 99, 235, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(2rem, 5vw, 3rem);
+        border: 1px solid rgba(37, 99, 235, 0.2);
+    }
+
+    .cta-section {
+        text-align: center;
+        margin-top: 3rem;
+        background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        color: white;
+        padding: clamp(2rem, 5vw, 3rem);
+        border-radius: 15px;
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    .cta-section h2 {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        margin-bottom: 1rem;
+        line-height: 1.3;
+    }
+
+    .cta-section p {
+        font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+
+    .cta-buttons {
+        margin-top: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 12px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-block;
+        transition: all 0.3s;
+        font-size: clamp(0.9rem, 2vw, 1rem);
+        text-align: center;
+        min-width: 120px;
+        white-space: nowrap;
+    }
+
+    .btn-primary {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        color: white;
+        text-decoration: none;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    /* Tablet özel ayarları */
+    @media screen and (max-width: 1024px) and (min-width: 769px) {
+        .content-section {
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .hero-section {
+            padding: 3rem 0;
+        }
+
+        .stats-section {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    /* Mobile ayarları */
+    @media screen and (max-width: 768px) {
+        .hero-section {
+            padding: 2.5rem 0;
+        }
+
+        .content-section {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stats-section {
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            font-size: 2.5rem;
+        }
+    }
+
+    /* Küçük mobile ayarları */
+    @media screen and (max-width: 480px) {
+        .hero-section {
+            padding: 2rem 0;
+        }
+
+        .content-card {
+            padding: 1.2rem;
+        }
+
+        .stats-section {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .stat-card {
+            padding: 1rem 0.5rem;
+        }
+
+        .cta-section {
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+            padding: 1.5rem;
+        }
+    }
+
+    /* Çok geniş ekranlar için */
+    @media screen and (min-width: 1400px) {
+        .container {
+            max-width: 1400px;
+        }
+
+        .content-section {
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+    }
+
+    /* Yükseklik ayarları */
+    @media screen and (max-height: 600px) and (orientation: landscape) {
+        .hero-section {
+            padding: 2rem 0;
+        }
+
+        .hero-section h1 {
+            margin-bottom: 1rem;
+        }
+
+        .logo-section {
+            margin: 2rem 0;
+        }
+    }
+
+    /* Focus ve erişilebilirlik */
+    .btn-primary:focus,
+    .btn-secondary:focus {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+    }
+
+    /* Animasyon azaltma tercihi olanlar için */
+    @media (prefers-reduced-motion: reduce) {
+        .content-card {
+            transition: none;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            transition: none;
+        }
+
+        .content-card:hover {
+            transform: none;
+        }
+
+        .btn-primary:hover,
+        .btn-secondary:hover {
+            transform: none;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <h1>Hakkımızda</h1>
+        <p class="subtitle">
+            Teknolojinin geleceğini şekillendiren, öğrenen ve paylaşan bir topluluk olarak
+            yapay zeka ve dijital dönüşüm alanında fark yaratıyoruz.
+        </p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Logo Section -->
+
+
+    <!-- Content Section -->
+    <div class="content-section">
+        <!-- Misyonumuz -->
+        <div class="content-card">
+            <h2>🎯 Misyonumuz</h2>
+            <p>
+                Tarsus Üniversitesi'nde teknolojinin geleceğini şekillendirmek için bir araya geldik.
+                Yapay zeka, makine öğrenmesi ve dijital dönüşüm alanlarında bilgi ve deneyim paylaşarak,
+                hem bireysel hem de toplumsal gelişime katkı sağlıyoruz.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Hedefimiz:</strong> Teknoloji ile insanlığın geleceğini daha iyi hale getirmek
+                ve bu alanda uzmanlaşmış bir nesil yetiştirmek.
+            </div>
+        </div>
+
+        <!-- Vizyonumuz -->
+        <div class="content-card">
+            <h2>🚀 Vizyonumuz</h2>
+            <p>
+                Türkiye'nin önde gelen yapay zeka ve dijital dönüşüm topluluğu olmak ve teknoloji
+                alanında yenilikçi çözümler üreten bir ekosistem oluşturmak.
+            </p>
+
+            <h3>Temel Değerlerimiz:</h3>
+            <ul>
+                <li><strong>İnovasyon:</strong> Sürekli öğrenme ve yenilikçi yaklaşımlar</li>
+                <li><strong>Paylaşım:</strong> Bilgiyi açık ve erişilebilir kılma</li>
+                <li><strong>İşbirliği:</strong> Birlikte öğrenme ve gelişme</li>
+                <li><strong>Etik:</strong> Sorumlu teknoloji kullanımı</li>
+            </ul>
+        </div>
+
+        <!-- Neler Yapıyoruz -->
+        <div class="content-card">
+            <h2>💡 Neler Yapıyoruz?</h2>
+
+            <h3>Eğitim ve Geliştirme</h3>
+            <ul>
+                <li>Yapay zeka ve makine öğrenmesi workshopları</li>
+                <li>Programlama eğitimleri (Python, R, TensorFlow)</li>
+                <li>Dijital dönüşüm seminerleri</li>
+                <li>Sektör profesyonelleri ile buluşmalar</li>
+            </ul>
+
+            <h3>Proje Geliştirme</h3>
+            <ul>
+                <li>Gerçek dünya problemlerine AI çözümleri</li>
+                <li>Açık kaynak projelere katkı</li>
+                <li>Startup ekosistemi destekleme</li>
+            </ul>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+<!-- Katılım Çağrısı -->
+<div class="cta-section">
+    <h2>🤝 Bize Katılın</h2>
+    <p>
+        Teknoloji tutkusu olan, öğrenmeye açık ve paylaşmayı seven herkesi topluluğumuza bekliyoruz.
+        Birlikte öğrenir, birlikte gelişir ve geleceği birlikte şekillendiririz.
+    </p>
+
+    <div class="cta-buttons">
+        <a href="{% url 'members:apply_membership' %}" class="btn-primary">Topluluğa Katıl</a>
+        <a href="https://mail.google.com/mail/?view=cm&to=232302039@tarsus.edu.tr&su=Üyelik%20Başvurusu%20Hakkında"
+            class="btn-secondary">İletişime Geç</a>
+    </div>
+</div>
+</div>
+{% endblock %}

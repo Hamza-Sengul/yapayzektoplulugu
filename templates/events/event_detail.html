@@ -1,0 +1,389 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ event.title }} - Etkinlikler{% endblock %}
+
+{% block extra_css %}
+<style>
+    .main-content {
+        padding-top: 100px;
+    }
+    
+    .event-hero {
+        position: relative;
+        height: 400px;
+        background: linear-gradient(135deg, var(--bs-primary) 0%, #1e40af 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        margin-bottom: 3rem;
+        overflow: hidden;
+    }
+    
+    .event-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.3);
+        z-index: 1;
+    }
+    
+    .event-hero.with-image {
+        background-size: cover;
+        background-position: center;
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .event-type {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(10px);
+    }
+    
+    .event-title {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+    }
+    
+    .event-meta {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+    
+    .event-meta i {
+        width: 20px;
+        text-align: center;
+        margin-right: 0.5rem;
+    }
+    
+    .info-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        border: 1px solid #e5e7eb;
+        margin-bottom: 2rem;
+    }
+    
+    .info-card h4 {
+        color: var(--bs-primary);
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+    
+    .speaker-card {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        border: 1px solid #e2e8f0;
+    }
+    
+    .speaker-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 1rem;
+        border: 4px solid white;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .speaker-placeholder {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: var(--bs-primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        margin: 0 auto 1rem;
+    }
+    
+    .registration-card {
+        background: linear-gradient(135deg, var(--bs-primary) 0%, #1e40af 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        position: sticky;
+        top: 120px;
+    }
+    
+    .registration-card h4 {
+        color: white;
+        margin-bottom: 1rem;
+    }
+    
+    .capacity-bar {
+        background: rgba(255,255,255,0.2);
+        height: 8px;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 1rem 0;
+    }
+    
+    .capacity-fill {
+        background: white;
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.3s ease;
+    }
+    
+    .status-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: inline-block;
+    }
+    
+    .status-registered {
+        background: rgba(34, 197, 94, 0.1);
+        color: #22c55e;
+        border: 2px solid #22c55e;
+    }
+    
+    .status-full {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border: 2px solid #ef4444;
+    }
+    
+    .status-closed {
+        background: rgba(156, 163, 175, 0.1);
+        color: #9ca3af;
+        border: 2px solid #9ca3af;
+    }
+    
+    .breadcrumb-nav {
+        background: #f8fafc;
+        padding: 1rem 0;
+        margin-bottom: 2rem;
+    }
+    
+    .btn-register {
+        background: white;
+        color: var(--bs-primary);
+        border: 2px solid white;
+        font-weight: 600;
+        padding: 12px 24px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-register:hover {
+        background: transparent;
+        color: white;
+        border-color: white;
+    }
+    
+    .btn-leave {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border: 2px solid #ef4444;
+    }
+    
+    .btn-leave:hover {
+        background: #ef4444;
+        color: white;
+    }
+    
+    @media (max-width: 768px) {
+        .event-title {
+            font-size: 2rem;
+        }
+        
+        .event-hero {
+            height: 300px;
+        }
+        
+        .registration-card {
+            position: static;
+            margin-top: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<div class="breadcrumb-nav">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'main:index' %}"><i class="fas fa-home"></i> Ana Sayfa</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="{% url 'events:event_list' %}">Etkinlikler</a>
+                </li>
+                <li class="breadcrumb-item active">{{ event.title }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Event Hero -->
+<div class="event-hero {% if event.image %}with-image{% endif %}" 
+     {% if event.image %}style="background-image: url('{{ event.image.url }}')"{% endif %}>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="hero-content">
+                    <span class="event-type">{{ event.get_event_type_display }}</span>
+                    <h1 class="event-title">{{ event.title }}</h1>
+                    <div class="event-meta">
+                        <div class="mb-2">
+                            <i class="fas fa-calendar-alt"></i>
+                            {{ event.date|date:"d F Y, l" }}
+                        </div>
+                        <div class="mb-2">
+                            <i class="fas fa-clock"></i>
+                            {{ event.date|date:"H:i" }}
+                        </div>
+                        <div class="mb-2">
+                            <i class="fas fa-map-marker-alt"></i>
+                            {% if event.is_online %}
+                                Online Etkinlik
+                            {% else %}
+                                {{ event.location }}
+                            {% endif %}
+                        </div>
+                        {% if event.speaker %}
+                            <div class="mb-2">
+                                <i class="fas fa-user"></i>
+                                {{ event.speaker }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <!-- Sol Kolon - İçerik -->
+        <div class="col-lg-8">
+            <!-- Etkinlik Açıklaması -->
+            <div class="info-card">
+                <h4><i class="fas fa-info-circle me-2"></i>Etkinlik Hakkında</h4>
+                <div class="content">
+                    {{ event.description|linebreaks }}
+                </div>
+            </div>
+
+            <!-- Konuşmacı Bilgileri -->
+            {% if event.speaker %}
+                <div class="info-card">
+                    <h4><i class="fas fa-microphone me-2"></i>Konuşmacı</h4>
+                    <div class="speaker-card">
+                        {% if event.speaker_image %}
+                            <img src="{{ event.speaker_image.url }}" alt="{{ event.speaker }}" class="speaker-image">
+                        {% else %}
+                            <div class="speaker-placeholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        {% endif %}
+                        <h5>{{ event.speaker }}</h5>
+                        {% if event.speaker_bio %}
+                            <p class="text-muted">{{ event.speaker_bio|linebreaks }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Etkinlik Detayları -->
+            <div class="info-card">
+                <h4><i class="fas fa-list me-2"></i>Etkinlik Detayları</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <strong>Tür:</strong> {{ event.get_event_type_display }}
+                            </li>
+                            <li class="mb-2">
+                                <strong>Tarih:</strong> {{ event.date|date:"d F Y" }}
+                            </li>
+                            <li class="mb-2">
+                                <strong>Saat:</strong> {{ event.date|date:"H:i" }}
+                            </li>
+                           
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <strong>Konum:</strong> 
+                                {% if event.is_online %}
+                                    <span class="badge bg-success">Online</span>
+                                {% else %}
+                                    {{ event.location }}
+                                {% endif %}
+                            </li>
+                         
+                            
+                            <li class="mb-2">
+                                <strong>Organizatör:</strong> {{ event.organizer.get_full_name|default:event.organizer.username }}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                {% if event.meeting_url and event.is_online %}
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-video me-2"></i>
+                        <strong>Online Katılım:</strong>
+                        Etkinlik linki kayıtlı katılımcılara etkinlik başlamadan önce gönderilecektir.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Sağ Kolon - Kayıt -->
+        
+            <!-- Diğer Etkinlikler -->
+            <div class="card mt-4">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0"><i class="fas fa-calendar me-2"></i>Diğer Etkinlikler</h6>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted small mb-2">Yakında düzenlenecek diğer etkinliklerimizi keşfedin</p>
+                    <a href="{% url 'events:event_list' %}" class="btn btn-outline-primary btn-sm w-100">
+                        <i class="fas fa-list me-1"></i>Tüm Etkinlikleri Gör
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function copyLink() {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            // Bootstrap toast göster veya basit alert
+            alert('Link kopyalandı!');
+        });
+    }
+</script>
+{% endblock %}
